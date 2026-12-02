@@ -1,0 +1,38 @@
+<% content_for :title, "Request admin access | Geo Link" %>
+<div class="geo-home min-vh-100">
+  <%# Reuse the public header so the logo and directory links stay consistent. %>
+  <%= render "user/shared/header" %>
+
+  <main class="container py-5">
+    <%= link_to "← Back to home", root_path, class: "geo-accent text-decoration-none small" %>
+    <div class="row justify-content-center mt-4">
+      <div class="col-md-10 col-lg-7">
+        <div class="card geo-card rounded-4"><div class="card-body p-4">
+          <p class="geo-accent small fw-bold text-uppercase mb-2">Join the Geo Link team</p>
+          <h1 class="display-6 fw-bold mb-3">Request admin access</h1>
+          <p class="geo-muted">Explain why you would like to help manage Geo Link. An existing administrator will review your request.</p>
+          <p class="geo-muted mb-4">Choose a password now. You can use it to sign in after your request is approved.</p>
+          <% if flash[:notice] %><div class="alert alert-success" role="status"><%= flash[:notice] %></div><% end %>
+          <% if flash[:alert] %><div class="alert alert-danger" role="alert"><%= flash[:alert] %></div><% end %>
+          <% if @admin_request.errors.any? %>
+            <div class="alert alert-danger" role="alert">
+              <ul class="mb-0"><% @admin_request.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
+            </div>
+          <% end %>
+          <%= form_with model: @admin_request, url: user_admin_requests_path, data: { turbo: false } do |form| %>
+            <%= form.fields_for :user do |user_form| %>
+              <div class="mb-3"><%= user_form.label :name, class: "form-label" %><%= user_form.text_field :name, required: true, autocomplete: "name", class: "form-control geo-input" %></div>
+              <div class="mb-3"><%= user_form.label :email, "Email address", class: "form-label" %><%= user_form.email_field :email, required: true, autocomplete: "email", class: "form-control geo-input" %></div>
+              <%# Password fields stay blank when validation sends the form back. %>
+              <div class="mb-3"><%= user_form.label :password, class: "form-label" %><%= user_form.password_field :password, required: true, minlength: 12, autocomplete: "new-password", class: "form-control geo-input" %><p class="geo-muted small mt-2 mb-0">Use at least 12 characters.</p></div>
+              <div class="mb-3"><%= user_form.label :password_confirmation, "Confirm password", class: "form-label" %><%= user_form.password_field :password_confirmation, required: true, autocomplete: "new-password", class: "form-control geo-input" %></div>
+            <% end %>
+            <div class="mb-3"><%= form.label :reason, "Reason for requesting access", class: "form-label" %><%= form.text_area :reason, required: true, maxlength: 2000, rows: 5, class: "form-control geo-input" %></div>
+            <%= form.submit "Submit request", class: "btn geo-button w-100" %>
+          <% end %>
+          <%= link_to "Admin sign in", admin_login_path, class: "geo-accent text-decoration-none d-inline-block mt-3" %>
+        </div></div>
+      </div>
+    </div>
+  </main>
+</div>

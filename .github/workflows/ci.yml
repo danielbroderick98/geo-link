@@ -114,17 +114,32 @@ jobs:
         with:
           bundler-cache: true
 
+      # Capybara 3.40 cannot clear sessions in Chrome 158. Remove the pin once fixed.
+      - name: Set up compatible test browser
+        uses: browser-actions/setup-chrome@v2
+        id: chrome
+        with:
+          chrome-version: "157.0.8103.78"
+          install-chromedriver: true
+          install-dependencies: true
+
       - name: Run System Tests
         env:
+          CHROME_LOG_FILE: ${{ github.workspace }}/tmp/chrome.log
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+          # Use the matching driver instead of one already installed on the runner.
+          SE_CHROMEDRIVER: ${{ steps.chrome.outputs.chromedriver-path }}
           RAILS_ENV: test
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
         run: bin/rails db:test:prepare test:system
 
-      - name: Keep screenshots from failed system tests
+      - name: Keep screenshots and browser logs from failed system tests
         uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: screenshots
-          path: ${{ github.workspace }}/tmp/screenshots
+          path: |
+            ${{ github.workspace }}/tmp/screenshots
+            ${{ github.workspace }}/tmp/chrome.log
           if-no-files-found: ignore
