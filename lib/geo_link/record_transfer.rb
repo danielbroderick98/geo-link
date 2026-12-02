@@ -49,8 +49,12 @@ module GeoLink
         connection = ApplicationRecord.connection
         if connection.adapter_name == "PostgreSQL"
           # Hold writes while checking IDs and resetting sequences after the copy.
-          tables = MODELS.keys.map { |table| connection.quote_table_name(table) }.join(", ")
-          connection.execute("LOCK TABLE #{tables} IN SHARE ROW EXCLUSIVE MODE")
+          # Keep this list fixed so no imported value can become part of the SQL.
+          connection.execute(<<~SQL)
+            LOCK TABLE countries, treaties, geopolitical_events,
+              diplomatic_relationships, event_countries, treaty_participants
+            IN SHARE ROW EXCLUSIVE MODE
+          SQL
         end
 
         MODELS.each do |table, model|
