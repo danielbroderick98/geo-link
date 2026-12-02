@@ -14,11 +14,13 @@
           <p class="geo-muted mb-4">Choose a password now. You can use it to sign in after your request is approved.</p>
           <% if flash[:notice] %><div class="alert alert-success" role="status"><%= flash[:notice] %></div><% end %>
           <% if flash[:alert] %><div class="alert alert-danger" role="alert"><%= flash[:alert] %></div><% end %>
+          <%# Include nested account errors so rejected email or password values can be corrected. %>
           <% if @admin_request.errors.any? %>
             <div class="alert alert-danger" role="alert">
               <ul class="mb-0"><% @admin_request.errors.full_messages.each do |message| %><li><%= message %></li><% end %></ul>
             </div>
           <% end %>
+          <%# Submit the request and its new account together without granting an admin session. %>
           <%= form_with model: @admin_request, url: user_admin_requests_path, data: { turbo: false } do |form| %>
             <%= form.fields_for :user do |user_form| %>
               <div class="mb-3"><%= user_form.label :name, class: "form-label" %><%= user_form.text_field :name, required: true, autocomplete: "name", class: "form-control geo-input" %></div>

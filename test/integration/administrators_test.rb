@@ -9,6 +9,7 @@ class AdministratorsTest < ActionDispatch::IntegrationTest
   end
 
   test "visitors cannot open the directory directly or see its navigation link" do
+    # Check both the navigation and direct URL; hiding a link alone does not protect the directory.
     get root_path
     assert_select "a[href=?]", admin_administrators_path, count: 0
     get admin_administrators_path
@@ -18,10 +19,12 @@ class AdministratorsTest < ActionDispatch::IntegrationTest
 
   test "signed in admins can see all admins but no ordinary accounts" do
     sign_in
+    # Check both the navigation and direct URL; hiding a link alone does not protect the directory.
     get root_path
     assert_select "a[href=?]", admin_administrators_path, text: "Administrators"
     get admin_administrators_path
     assert_response :success
+    # The directory contains account details and should not be stored in the browser cache.
     assert_equal "no-store", response.headers["Cache-Control"]
     assert_select "tbody tr", count: 2
     assert_select "td", text: @admin.email
@@ -39,6 +42,7 @@ class AdministratorsTest < ActionDispatch::IntegrationTest
 
   test "an expired session cannot access the directory" do
     sign_in
+    # Move past the eight-hour session limit without making the test wait in real time.
     travel 9.hours do
       get admin_administrators_path
       assert_response :forbidden
@@ -48,6 +52,7 @@ class AdministratorsTest < ActionDispatch::IntegrationTest
 
   test "removing the admin role revokes directory access" do
     sign_in
+    # Keep the existing session but remove its saved role to check access is rechecked.
     @admin.update!(role: "user")
     get admin_administrators_path
     assert_response :forbidden

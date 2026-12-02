@@ -1,25 +1,17 @@
 <div class="geo-home min-vh-100">
-<header class="border-bottom border-secondary">
-    <nav class="container py-4 d-flex justify-content-between align-items-center"
-        aria-label="Admin navigation">
-    <%# Link the logo to the homepage. %>
-    <%= link_to root_path,
-        class: "fs-3 fw-bold text-decoration-none text-light" do %>
-        Geo<span class="geo-accent">Link</span>
-    <% end %>
-
-    <span class="badge rounded-pill geo-badge px-3 py-2">
-        Admin workspace
-    </span>
-    </nav>
-</header>
+<%= render "admin/shared/header" %>
 
 <main class="container py-5">
-    <%# Display confirmation after an event is created or updated. %>
+    <%# Display confirmation after an event is created, updated, or deleted. %>
     <% if flash[:notice].present? %>
     <div class="alert alert-success" role="status">
         <%= flash[:notice] %>
     </div>
+    <% end %>
+
+    <%# Explain a blocked deletion without losing the event list. %>
+    <% if flash[:alert].present? %>
+    <div class="alert alert-danger" role="alert"><%= flash[:alert] %></div>
     <% end %>
 
     <div class="mb-4">
@@ -136,12 +128,21 @@
                         <% end %>
                     </td>
 
-                    <%# Open the edit page for this event. %>
+                    <%# Keep editing and deletion together for the selected event. %>
                     <td class="text-end text-nowrap">
+                      <div class="d-flex justify-content-end align-items-center gap-2">
                         <%= link_to "Edit",
                             edit_admin_geopolitical_event_path(event),
-                            class: "btn btn-sm btn-outline-light",
+                            class: "btn btn-sm geo-button",
                             aria: { label: "Edit #{event.title}" } %>
+                        <%# Turbo asks for confirmation before submitting this DELETE form. %>
+                        <%= button_to "Delete", admin_geopolitical_event_path(event),
+                            method: :delete, class: "btn btn-sm btn-outline-danger",
+                            aria: { label: "Delete #{event.title}" },
+                            form: { class: "m-0", data: {
+                              turbo_confirm: "Delete this event and its country links? The countries themselves will be kept."
+                            } } %>
+                      </div>
                     </td>
                     </tr>
                 <% end %>

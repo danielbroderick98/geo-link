@@ -1,7 +1,9 @@
 default: &default
+  # Move scheduled work into the ready queue in batches when a job process is running.
   dispatchers:
     - polling_interval: 1
       batch_size: 500
+  # Workers handle every queue; JOB_CONCURRENCY controls the number of worker processes.
   workers:
     - queues: "*"
       threads: 3

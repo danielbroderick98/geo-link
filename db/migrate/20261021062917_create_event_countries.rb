@@ -1,6 +1,7 @@
 class CreateEventCountries < ActiveRecord::Migration[8.1]
   def change
     create_table :event_countries do |t|
+      # The join table lets an event involve several countries without copying event details.
       t.references :geopolitical_event, null: false, foreign_key: true
       t.references :country, null: false, foreign_key: true
 

@@ -15,6 +15,7 @@ class AdminRequestTest < ActiveSupport::TestCase
     assert_equal "approved", @request.reload.status
     assert_equal @reviewer, @request.reviewed_by
     assert_not_nil @request.reviewed_at
+    # A second review must leave the first decision and granted access in place.
     assert_not @request.review!("rejected", reviewer: @reviewer)
     assert @request.user.reload.admin?
   end
@@ -27,6 +28,7 @@ class AdminRequestTest < ActiveSupport::TestCase
   end
 
   test "ordinary users cannot review requests" do
+    # Check the model rule too, independently of the protected controller routes.
     assert_raises(ArgumentError) { @request.review!("approved", reviewer: users(:one)) }
     assert_equal "pending", @request.reload.status
     assert_not @request.user.reload.admin?

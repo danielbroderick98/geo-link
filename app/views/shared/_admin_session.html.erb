@@ -1,6 +1,7 @@
 <%# The main layout includes this partial so sign-in and sign-out controls appear across pages. %>
 <div class="geo-home">
   <div class="container py-2 d-flex flex-wrap justify-content-end align-items-center gap-3">
+    <%# Use the checked session rather than a URL parameter to choose the account links. %>
     <% if current_admin %>
       <%= link_to "Administrators", admin_administrators_path, class: "geo-accent" %>
       <%= link_to "Admin requests", admin_access_requests_path, class: "geo-accent" %>

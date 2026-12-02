@@ -14,8 +14,8 @@ Rails.application.routes.draw do
     end
     # Display countries and accept submissions for new countries
     resources :countries, only: [ :index, :create, :edit, :update, :destroy ]
-    # Routes for listing, creating, and editing geopolitical events
-    resources :geopolitical_events, only: [ :index, :create, :edit, :update ]
+    # Routes for listing, creating, editing, and deleting geopolitical events
+    resources :geopolitical_events, only: [ :index, :create, :edit, :update, :destroy ]
     # Routes for listing, adding, editing, and deleting relationships
     resources :diplomatic_relationships, only: [ :index, :create, :edit, :update, :destroy ]
     # Routes to list treaties, show the new treaty form, and create a new treaty

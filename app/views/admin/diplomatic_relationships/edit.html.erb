@@ -1,18 +1,6 @@
 <div class="geo-home min-vh-100">
     <%# Display the Geo Link header and link back to the homepage. %>
-    <header class="border-bottom border-secondary">
-    <nav class="container py-4 d-flex justify-content-between align-items-center"
-        aria-label="Admin navigation">
-        <%= link_to root_path,
-            class: "fs-3 fw-bold text-decoration-none text-light" do %>
-        Geo<span class="geo-accent">Link</span>
-        <% end %>
-
-        <span class="badge rounded-pill geo-badge px-3 py-2">
-        Admin workspace
-        </span>
-    </nav>
-    </header>
+    <%= render "admin/shared/header" %>
     <main class="container py-5">
         <div class="mb-4">
         <%= link_to "← Back to relationships",
@@ -65,10 +53,11 @@
                     <%= form.label :relationship_type, "Relationship type",
                         class: "form-label" %>
 
-                    <%= form.text_field :relationship_type,
-                        class: "form-control geo-input",
-                        placeholder: "e.g. Allied, Neutral, or Hostile",
-                        required: true %>
+                    <%# Share the allowed types with the model so both forms offer the same choices. %>
+                    <%= form.select :relationship_type,
+                        DiplomaticRelationship::RELATIONSHIP_TYPES,
+                        { prompt: "Select relationship type" },
+                        { class: "form-select geo-input", required: true } %>
                 </div>
 
                 <div class="d-flex flex-wrap gap-2">
