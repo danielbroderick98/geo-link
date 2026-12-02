@@ -1,10 +1,17 @@
 Rails.application.routes.draw do
-  # Only existing administrator accounts can sign in; no public admin registration.
+  # Only approved administrator accounts can sign in.
   get "admin/login", to: "admin/sessions#new", as: :admin_login
   post "admin/login", to: "admin/sessions#create"
   delete "admin/logout", to: "admin/sessions#destroy", as: :admin_logout
 
   namespace :admin do
+    resources :administrators, only: [ :index ]
+    resources :access_requests, only: [ :index ] do
+      member do
+        patch :approve
+        patch :reject
+      end
+    end
     # Display countries and accept submissions for new countries
     resources :countries, only: [ :index, :create, :edit, :update, :destroy ]
     # Routes for listing, creating, and editing geopolitical events
@@ -18,6 +25,7 @@ Rails.application.routes.draw do
   end
 
   namespace :user do
+    resources :admin_requests, only: [ :new, :create ]
     # Provides only a country list and individual country pages
     # No routes for creating, editing, or deleting countries
     resources :countries, only: [ :index, :show ]

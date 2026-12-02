@@ -1,0 +1,62 @@
+<% content_for :title, "Administrators | Geo Link" %>
+<div class="geo-home min-vh-100">
+  <header class="border-bottom border-secondary">
+    <nav class="container py-4 d-flex flex-wrap justify-content-between align-items-center gap-3"
+         aria-label="Admin navigation">
+      <%= link_to root_path, class: "fs-3 fw-bold text-decoration-none text-light" do %>
+        Geo<span class="geo-accent">Link</span>
+      <% end %>
+      <span class="badge rounded-pill geo-badge px-3 py-2">Admin workspace</span>
+    </nav>
+  </header>
+
+  <main class="container py-5">
+    <div class="mb-4">
+      <%= link_to "← Back to home", root_path, class: "geo-accent text-decoration-none small" %>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div>
+        <p class="geo-accent small fw-bold text-uppercase mb-2">Account management</p>
+        <h1 class="display-6 fw-bold">Administrators</h1>
+        <p class="geo-muted mb-0">People with access to manage Geo Link records.</p>
+      </div>
+      <span class="badge rounded-pill geo-badge px-3 py-2">
+        <%= pluralize(@administrators.size, "administrator") %>
+      </span>
+    </div>
+
+    <section class="card geo-card rounded-4" aria-labelledby="administrator-directory-heading">
+      <div class="card-body p-4">
+        <h2 id="administrator-directory-heading" class="h4 mb-4">Administrator directory</h2>
+        <%# Let the table scroll on smaller screens without squeezing email addresses. %>
+        <div class="table-responsive">
+          <table class="table geo-table align-middle mb-0">
+            <caption class="visually-hidden">Current Geo Link administrators and their email addresses.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email address</th>
+                <th scope="col">Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @administrators.each do |administrator| %>
+                <tr>
+                  <th scope="row" class="py-3 fw-semibold">
+                    <%= administrator.name %>
+                    <% if administrator.id == current_admin.id %>
+                      <span class="geo-muted small ms-2">(You)</span>
+                    <% end %>
+                  </th>
+                  <td><%= administrator.email %></td>
+                  <td><span class="badge rounded-pill geo-badge">Admin</span></td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

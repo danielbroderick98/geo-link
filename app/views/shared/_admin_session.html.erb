@@ -2,11 +2,16 @@
 <div class="geo-home">
   <div class="container py-2 d-flex flex-wrap justify-content-end align-items-center gap-3">
     <% if current_admin %>
+      <%= link_to "Administrators", admin_administrators_path, class: "geo-accent" %>
+      <%= link_to "Admin requests", admin_access_requests_path, class: "geo-accent" %>
       <span>Signed in as <%= current_admin.name %></span>
       <%= button_to "Sign out", admin_logout_path, method: :delete,
           form: { data: { turbo: false } }, class: "btn geo-button btn-sm" %>
-    <% elsif controller_path != "admin/sessions" %>
-      <%= link_to "Admin sign in", admin_login_path, class: "geo-accent" %>
+    <% else %>
+      <%= link_to "Request admin access", new_user_admin_request_path, class: "geo-accent" %>
+      <% unless controller_path == "admin/sessions" %>
+        <%= link_to "Admin sign in", admin_login_path, class: "geo-accent" %>
+      <% end %>
     <% end %>
   </div>
 </div>

@@ -1,5 +1,7 @@
 class User < ApplicationRecord
   # bcrypt stores a password digest and checks passwords during admin sign-in.
+  has_one :admin_request, dependent: :destroy
+
   has_secure_password
 
   # Trim and lowercase email addresses before checking their format and uniqueness.

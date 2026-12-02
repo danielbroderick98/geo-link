@@ -10,7 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_21_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
+  create_table "admin_requests", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.text "reason", null: false
+    t.string "status", default: "pending", null: false
+    t.integer "reviewed_by_id"
+    t.datetime "reviewed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["reviewed_by_id"], name: "index_admin_requests_on_reviewed_by_id"
+    t.index ["status"], name: "index_admin_requests_on_status"
+    t.index ["user_id"], name: "index_admin_requests_on_user_id", unique: true
+    t.check_constraint "status IN ('pending', 'approved', 'rejected')", name: "admin_requests_valid_status"
+  end
+
   create_table "countries", force: :cascade do |t|
     t.string "name", null: false
     t.string "region", null: false
@@ -249,8 +263,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_21_120000) do
     t.string "role", default: "user"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index "LOWER(email)", name: "index_users_on_lower_email", unique: true
   end
 
+  add_foreign_key "admin_requests", "users"
+  add_foreign_key "admin_requests", "users", column: "reviewed_by_id"
   add_foreign_key "diplomatic_relationships", "countries", column: "country_1_id"
   add_foreign_key "diplomatic_relationships", "countries", column: "country_2_id"
   add_foreign_key "event_countries", "countries"
