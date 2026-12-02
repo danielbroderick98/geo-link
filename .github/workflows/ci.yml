@@ -125,6 +125,8 @@ jobs:
       - name: Run System Tests
         env:
           CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+          # Use the matching driver instead of one already installed on the runner.
+          SE_CHROMEDRIVER: ${{ steps.chrome.outputs.chromedriver-path }}
           RAILS_ENV: test
           # RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
           # REDIS_URL: redis://localhost:6379/0
