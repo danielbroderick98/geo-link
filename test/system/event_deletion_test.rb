@@ -11,6 +11,8 @@ class EventDeletionTest < ApplicationSystemTestCase
     fill_in "Email address", with: admin.email
     fill_in "Password", with: "GeoLink-test-password"
     click_button "Sign in"
+    # Wait for the login redirect before opening another page, so it cannot overwrite that navigation.
+    assert_current_path root_path
     visit admin_geopolitical_events_path
 
     # Cancelling must leave the row and saved record available.
