@@ -24,6 +24,9 @@ class AdminRequestsTest < ApplicationSystemTestCase
     assert_text "Request approved."
     # Start a separate applicant login to prove approval grants access through the normal form.
     click_button "Sign out"
+    # Wait until sign-out has finished before visiting login; otherwise the redirects can cross.
+    assert_current_path root_path
+    assert_link "Admin sign in"
     visit admin_login_path
     fill_in "Email address", with: "browser-applicant@example.com"
     fill_in "Password", with: "Applicant-password"
