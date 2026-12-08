@@ -12,6 +12,7 @@ class CountriesTest < ApplicationSystemTestCase
     click_link "Manage countries"
 
     assert_selector "h1", text: "Manage countries"
+    # Check saved fixture data and its edit link, rather than only the page heading.
     assert_text countries(:one).name
     assert_link "Edit", href: edit_admin_country_path(countries(:one))
   end

@@ -167,7 +167,7 @@
 
                     <td>
                       <%# Display the type entered by the admin. %>
-                      <span class="badge rounded-pill geo-badge">
+                      <span class="badge rounded-pill <%= relationship_badge_class(relationship.relationship_type) %>">
                         <%= relationship.relationship_type %>
                       </span>
                     </td>

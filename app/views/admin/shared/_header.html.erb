@@ -1,0 +1,23 @@
+<%# Share the management shortcuts so list and edit pages stay in step. %>
+<header class="border-bottom border-secondary">
+  <nav class="container py-4 d-flex flex-wrap justify-content-between align-items-center gap-3"
+       aria-label="Admin navigation">
+    <%= link_to root_path, class: "fs-3 fw-bold text-decoration-none text-light" do %>
+      Geo<span class="geo-accent">Link</span>
+    <% end %>
+
+    <div class="d-flex flex-wrap align-items-center gap-3">
+      <% [
+        [ "Countries", admin_countries_path, "admin/countries" ],
+        [ "Treaties", admin_treaties_path, "admin/treaties" ],
+        [ "Events", admin_geopolitical_events_path, "admin/geopolitical_events" ],
+        [ "Relationships", admin_diplomatic_relationships_path, "admin/diplomatic_relationships" ]
+      ].each do |label, path, section| %>
+        <%# Keep the current section marked when opening its edit page too. %>
+        <%= link_to label, path, class: "geo-accent text-decoration-none",
+            aria: { current: controller_path == section ? "page" : nil } %>
+      <% end %>
+      <span class="badge rounded-pill geo-badge px-3 py-2">Admin workspace</span>
+    </div>
+  </nav>
+</header>

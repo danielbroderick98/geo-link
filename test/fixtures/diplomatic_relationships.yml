@@ -3,9 +3,9 @@
 one:
   country_1: one
   country_2: one
-  relationship_type: MyString
+  relationship_type: Allied
 
 two:
   country_1: two
   country_2: two
-  relationship_type: MyString
+  relationship_type: Allied

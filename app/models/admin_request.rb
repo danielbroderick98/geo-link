@@ -1,5 +1,6 @@
 class AdminRequest < ApplicationRecord
   belongs_to :user
+  # Pending requests have no reviewer until an administrator makes a decision.
   belongs_to :reviewed_by, class_name: "User", optional: true
 
   # Save the applicant and request together, so an invalid form leaves neither behind.

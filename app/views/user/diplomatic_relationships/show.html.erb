@@ -65,7 +65,7 @@
           </dt>
 
           <dd class="col-sm-8 mb-0">
-            <span class="badge rounded-pill geo-badge">
+            <span class="badge rounded-pill <%= relationship_badge_class(@diplomatic_relationship.relationship_type) %>">
               <%= @diplomatic_relationship.relationship_type %>
             </span>
           </dd>

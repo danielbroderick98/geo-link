@@ -130,8 +130,8 @@
         </div>
 
         <% if @countries.any? %>
-          <%# Allow horizontal scrolling on smaller screens. %>
-          <div class="table-responsive">
+          <%# Limit the list height so extra countries scroll inside the card. %>
+          <div class="table-responsive geo-country-scroll" tabindex="0" role="region" aria-label="Country list">
             <table class="table geo-table align-middle mb-0">
               <caption class="visually-hidden">
                 Countries matching the selected search and status filters.

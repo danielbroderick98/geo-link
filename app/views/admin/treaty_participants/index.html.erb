@@ -1,20 +1,6 @@
 <%# Reuse Geo Link's existing background and full-height layout. %>
 <div class="geo-home min-vh-100">
-  <header class="border-bottom border-secondary">
-    <nav class="container py-4 d-flex justify-content-between align-items-center"
-         aria-label="Admin navigation">
-
-      <%# Link the Geo Link branding to the homepage. %>
-      <%= link_to root_path,
-          class: "fs-3 fw-bold text-decoration-none text-light" do %>
-        Geo<span class="geo-accent">Link</span>
-      <% end %>
-
-      <span class="badge rounded-pill geo-badge px-3 py-2">
-        Admin workspace
-      </span>
-    </nav>
-  </header>
+  <%= render "admin/shared/header" %>
 
   <main class="container py-5">
     <%# Display confirmation after successfully adding a participant. %>

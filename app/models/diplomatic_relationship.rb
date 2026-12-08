@@ -1,10 +1,12 @@
 class DiplomaticRelationship < ApplicationRecord
+  RELATIONSHIP_TYPES = %w[Allied Neutral Hostile].freeze
+
   # Link both country fields to records in the Country model.
   belongs_to :country_1, class_name: "Country"
   belongs_to :country_2, class_name: "Country"
 
-  # Require a relationship type before saving.
-  validates :relationship_type, presence: true
+  # Keep direct submissions within the same choices offered by the admin forms.
+  validates :relationship_type, inclusion: { in: RELATIONSHIP_TYPES }
 
   # Run our custom check to prevent a country relating to itself.
   validate :different_countries

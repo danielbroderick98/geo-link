@@ -13,6 +13,7 @@ class CountryTimelineSystemTest < ApplicationSystemTestCase
     end
     assert_current_path user_treaty_path(treaty)
 
+    # Return to the country before checking that event links work as well as treaty links.
     visit user_country_path(country)
     within "#country-timeline" do
       click_link event.title, href: user_geopolitical_event_path(event)

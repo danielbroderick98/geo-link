@@ -22,6 +22,7 @@
 
   <div class="mb-3">
     <%= form.label :region, class: "form-label" %>
+    <%# Keep the dropdown in step with the regions accepted by the model. %>
     <%= form.select :region,
         Country::REGIONS,
         { prompt: "Select a region" },
@@ -38,6 +39,7 @@
 
   <div class="mb-3">
     <%= form.label :population, class: "form-label" %>
+    <%# Mirror the whole-number population rule in the browser; the model checks it again. %>
     <%= form.number_field :population,
         class: "form-control geo-input",
         min: 0,

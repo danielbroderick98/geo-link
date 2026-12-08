@@ -1,7 +1,7 @@
 module Admin
   class GeopoliticalEventsController < Admin::BaseController
-    # Find the saved event before editing or updating it.
-    before_action :set_geopolitical_event, only: [ :edit, :update ]
+    # Find the saved event before editing, updating, or deleting it.
+    before_action :set_geopolitical_event, only: [ :edit, :update, :destroy ]
 
     def index
       load_events
@@ -42,6 +42,17 @@ module Admin
       else
         save_event(:edit, "Geopolitical event updated successfully.")
       end
+    end
+
+    def destroy
+      # The model removes event-country links in the same transaction, keeping the countries.
+      @geopolitical_event.destroy!
+      redirect_to admin_geopolitical_events_path,
+        notice: "Geopolitical event deleted successfully.", status: :see_other
+    rescue ActiveRecord::RecordNotDestroyed, ActiveRecord::InvalidForeignKey
+      # Keep the management page usable if another linked record prevents deletion.
+      redirect_to admin_geopolitical_events_path,
+        alert: "This event could not be deleted. Check its linked records.", status: :see_other
     end
 
     private

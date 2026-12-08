@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_130000) do
   create_table "admin_requests", force: :cascade do |t|
     t.integer "user_id", null: false
     t.text "reason", null: false
@@ -253,6 +253,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["country_id"], name: "index_treaty_participants_on_country_id"
+    t.index ["treaty_id", "country_id"], name: "index_treaty_participants_on_treaty_and_country", unique: true
     t.index ["treaty_id"], name: "index_treaty_participants_on_treaty_id"
   end
 

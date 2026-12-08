@@ -8,6 +8,7 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+/* Share the dark background and text colours across public and admin pages. */
 .geo-home {
   background-color: #101e36;
   color: #f4f7f2;
@@ -27,6 +28,7 @@
   border: 1px solid #52674f;
 }
 
+/* Set Bootstrap button states together so hover and keyboard focus match the theme. */
 .geo-button {
   --bs-btn-color: #101e36;
   --bs-btn-bg: #c4edb2;
@@ -62,6 +64,7 @@
   opacity: 1;
 }
 
+/* Keep focused fields readable and give keyboard users a visible outline. */
 .geo-input:focus {
   background-color: #101e36;
   border-color: #c4edb2;
@@ -74,10 +77,12 @@
   color: #aab8ca;
 }
 
+/* Let native dropdown controls use a dark appearance alongside the custom fields. */
 select.geo-input {
   color-scheme: dark;
 }
 
+/* Override Bootstrap table colours without adding a background to every cell. */
 .geo-table {
   --bs-table-bg: transparent;
   --bs-table-color: #f4f7f2;
@@ -108,6 +113,7 @@ select.geo-input {
   border: 1px solid #66758b;
 }
 
+/* Keep short columns readable; responsive table wrappers handle narrower screens. */
 .geo-table td,
 .geo-table th {
   min-width: 95px;
@@ -115,4 +121,28 @@ select.geo-input {
 
 .geo-table caption {
   padding-top: 16px;
+}
+
+/* Keep long country lists inside the card while allowing scrolling in both directions. */
+.geo-country-scroll {
+  max-height: 28rem;
+  overflow: auto;
+}
+
+.geo-country-scroll:focus-visible {
+  outline: 2px solid #c4edb2;
+  outline-offset: 3px;
+}
+
+/* Match the Allied pill with softer red and white treatments for the other relationship types. */
+.geo-badge-hostile {
+  color: #ffaaaa;
+  background-color: rgb(220 53 69 / 15%);
+  border: 1px solid rgb(255 170 170 / 35%);
+}
+
+.geo-badge-neutral {
+  color: #f4f7f2;
+  background-color: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(244 247 242 / 30%);
 }

@@ -5,7 +5,7 @@ class User::DiplomaticRelationshipsController < ApplicationController
     @query = params[:query].to_s.strip
 
     # Build the filter from saved relationship types.
-    # Types remain free text in the admin area.
+    # Existing saved labels remain available while older records are reviewed.
     @relationship_types = DiplomaticRelationship
       .where.not(relationship_type: [ nil, "" ])
       .distinct

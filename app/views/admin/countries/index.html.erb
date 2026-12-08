@@ -1,20 +1,6 @@
 <%# Apply the existing Geo Link background and full-height layout. %>
 <div class="geo-home min-vh-100">
-  <header class="border-bottom border-secondary">
-    <nav class="container py-4 d-flex justify-content-between align-items-center"
-         aria-label="Admin navigation">
-
-      <%# Link the Geo Link logo to the homepage. %>
-      <%= link_to root_path,
-          class: "fs-3 fw-bold text-decoration-none text-light" do %>
-        Geo<span class="geo-accent">Link</span>
-      <% end %>
-
-      <span class="badge rounded-pill geo-badge px-3 py-2">
-        Admin workspace
-      </span>
-    </nav>
-  </header>
+  <%= render "admin/shared/header" %>
 
   <main class="container py-5">
     <%# Show confirmation after successfully saving or deleting a country. %>
@@ -136,8 +122,8 @@
               </div>
             <% end %>
 
-            <%# Allow horizontal scrolling on smaller screens. %>
-            <div class="table-responsive">
+            <%# Limit the list height so extra countries scroll inside the card. %>
+            <div class="table-responsive geo-country-scroll" tabindex="0" role="region" aria-label="Country list">
               <table class="table geo-table align-middle mb-0">
                 <caption class="visually-hidden">
                   Countries matching the current search and status filters.
@@ -188,7 +174,7 @@
                         <%# Open the existing country edit page. %>
                         <%= link_to "Edit",
                             edit_admin_country_path(country),
-                            class: "btn btn-sm btn-outline-light",
+                            class: "btn btn-sm geo-button",
                             aria: { label: "Edit #{country.name}" } %>
 
                         <%# Confirm deletion using Turbo, then submit a DELETE request. %>

@@ -1,15 +1,7 @@
 <% content_for :title, "Admin access requests | Geo Link" %>
 <div class="geo-home min-vh-100">
   <%# Match the header used on the country and treaty management pages. %>
-  <header class="border-bottom border-secondary">
-    <nav class="container py-4 d-flex flex-wrap justify-content-between align-items-center gap-3"
-         aria-label="Admin navigation">
-      <%= link_to root_path, class: "fs-3 fw-bold text-decoration-none text-light" do %>
-        Geo<span class="geo-accent">Link</span>
-      <% end %>
-      <span class="badge rounded-pill geo-badge px-3 py-2">Admin workspace</span>
-    </nav>
-  </header>
+  <%= render "admin/shared/header" %>
 
   <main class="container py-5">
     <div class="mb-4">
@@ -30,6 +22,7 @@
     <section class="card geo-card rounded-4 mb-4" aria-labelledby="request-filter-heading">
       <div class="card-body p-4">
         <h2 id="request-filter-heading" class="h5 mb-3">Filter requests</h2>
+    <%# Use a GET filter so the selected view can be refreshed or bookmarked. %>
     <%= form_with url: admin_access_requests_path, method: :get, data: { turbo: false } do |form| %>
       <div class="row g-3 align-items-end">
         <div class="col-md-9">
@@ -43,6 +36,7 @@
     <% end %>
       </div>
     </section>
+    <%# A filtered list can be empty even when requests exist with another status. %>
     <% if @admin_requests.empty? %><div class="card geo-card rounded-4 text-center p-5"><h2 class="h5">No requests to show</h2><p class="geo-muted mb-0">There are no <%= @status == "all" ? "" : @status %> requests in this view.</p></div><% end %>
     <% @admin_requests.each do |request| %>
       <article class="card geo-card rounded-4 mb-3"><div class="card-body p-4">
@@ -51,12 +45,14 @@
         <p>Status: <span class="badge rounded-pill geo-badge"><%= request.status.capitalize %></span> · Submitted <%= request.created_at.strftime("%d %b %Y, %H:%M UTC") %></p>
         <%# Keep the applicant's line breaks while escaping any submitted HTML. %>
         <div><%= simple_format(h(request.reason), {}, sanitize: false) %></div>
+        <%# Only undecided requests get action buttons; the model also checks this on submission. %>
         <% if request.pending? %>
           <div class="d-flex gap-2">
             <%= button_to "Approve", approve_admin_access_request_path(request), method: :patch, form: { data: { turbo: false } }, class: "btn geo-button" %>
             <%= button_to "Reject", reject_admin_access_request_path(request), method: :patch, form: { data: { turbo: false } }, class: "btn btn-outline-danger" %>
           </div>
         <% else %>
+          <%# Keep the reviewer and date visible after a decision has been made. %>
           <p class="geo-muted small mb-0">Reviewed by <%= request.reviewed_by&.name %> on <%= request.reviewed_at&.strftime("%d %b %Y, %H:%M UTC") %>.</p>
         <% end %>
       </div></article>

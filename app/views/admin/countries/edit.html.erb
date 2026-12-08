@@ -1,4 +1,5 @@
 <div class="geo-home min-vh-100">
+  <%= render "admin/shared/header" %>
   <main class="container py-5">
     <div class="mb-4">
       <%= link_to "← Back to countries",
@@ -20,6 +21,7 @@
               Update the country's details below.
             </p>
 
+            <%# Reuse the add-country fields and display any errors on the record being edited. %>
             <%= render "form", country: @country %>
           </div>
         </section>

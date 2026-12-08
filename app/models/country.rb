@@ -38,6 +38,6 @@ class Country < ApplicationRecord
 
   # Follow the country links to find the events used by the timeline.
   has_many :event_countries
-  # Specify the singular source because EventCountry also defines a plural association.
+  # Follow the event association on each join record to build the country timeline.
   has_many :geopolitical_events, through: :event_countries, source: :geopolitical_event
 end
