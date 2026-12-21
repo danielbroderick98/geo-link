@@ -44,7 +44,7 @@ gem "image_processing", "~> 2.0", ">= 2.0.3"
 
 group :production do
   # Heroku stores the app and Solid adapter tables in PostgreSQL.
-  gem "pg", "~> 1.6"
+  gem "pg", "~> 1.7"
 end
 
 group :development, :test do
